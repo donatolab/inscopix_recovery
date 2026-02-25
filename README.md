@@ -1,4 +1,4 @@
-# inscopix_recovery — Recovery Script for Corrupt `.isxd` Files
+# Recovery Script for Corrupt `.isxd` Files
 
 This script recovers nVista 3 and nVoke 2 movies whose JSON footer is missing or corrupt. It reads the raw frame data from the original file and writes a new, valid `.isxd` file with freshly generated metadata.
 
