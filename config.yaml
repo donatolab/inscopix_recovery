@@ -1,0 +1,59 @@
+# =============================================================================
+# inscopix_recovery configuration
+# =============================================================================
+# All settings here serve as defaults. Any value can be overridden by passing
+# the corresponding command-line argument to recovernv3_20211123.py.
+
+# -----------------------------------------------------------------------------
+# IDPS installation directory (Windows only)
+# -----------------------------------------------------------------------------
+# Used to locate the native DLLs required by the isx Python package.
+# Change this only if IDPS is installed in a non-default location.
+idps_dir: "C:/Program Files/Inscopix/Data Processing"
+
+# -----------------------------------------------------------------------------
+# File paths
+# -----------------------------------------------------------------------------
+# Set 'input' and 'output' to a single file path (string) or a list of file
+# paths for batch recovery.  Leave empty ("") to pass the path on the command
+# line instead.
+#
+# Single file example:
+#   input: "F:/data/DON030381_2026-01-22-16-47-16_video_green_sched_0.isxd"
+#   output: "F:/data/DON030381_2026-01-22-16-47-16_video_green_sched_0_recovered.isxd"
+#
+# Batch (list) example:
+#   input:
+#     - "F:/data/recording_01.isxd"
+#     - "F:/data/recording_02.isxd"
+#   output:
+#     - "F:/data/recording_01_recovered.isxd"
+#     - "F:/data/recording_02_recovered.isxd"
+# input: ""
+# output: ""
+
+input: 
+  - "F:\\Experiments\\Nathalie\\Lorenzo_OpenFieldDynamics\\broken_isxd_files\\20260122_DON030381_001P-I_NS1\\DON030381_2026-01-22-16-47-16_video_green_sched_0.isxd"
+  - "F:\\Experiments\\Nathalie\\Lorenzo_OpenFieldDynamics\\broken_isxd_files\\20260122_DON030434_001P-I_NS1\\DON030434_2026-01-22-17-37-26_video_green_sched_0.isxd"
+
+output: 
+  - "F:\\Experiments\\Nathalie\\Lorenzo_OpenFieldDynamics\\broken_isxd_files\\20260122_DON030381_001P-I_NS1\\DON030381_2026-01-22-16-47-16_video_green_sched_0_recovered.isxd"
+  - "F:\\Experiments\\Nathalie\\Lorenzo_OpenFieldDynamics\\broken_isxd_files\\20260122_DON030434_001P-I_NS1\\DON030434_2026-01-22-17-37-26_video_green_sched_0_recovered.isxd"
+
+# -----------------------------------------------------------------------------
+# Recording parameters
+# -----------------------------------------------------------------------------
+period_msecs: 50     # Frame period in milliseconds  |  50 ms = 20 Hz  |  100 ms = 10 Hz
+
+resolution:
+  height: 800        # Frame height in pixels
+  width:  1280       # Frame width  in pixels
+
+# -----------------------------------------------------------------------------
+# Recovery options
+# -----------------------------------------------------------------------------
+force: false         # Set to true to run recovery even if the file already has a valid footer
+
+timestamp_secs: null # Start time of the recording as a Unix epoch timestamp (integer seconds).
+                     # Set to null to infer the start time automatically from the file name.
+                     # Example: 1580120183

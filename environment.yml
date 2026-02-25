@@ -1,0 +1,19 @@
+name: isxenv
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.8
+  - numpy>=1.19
+  - tqdm>=4.50
+  - pyyaml>=5.4
+  - pip
+  - pip:
+    # Install the Inscopix Python API from the local IDPS installation.
+    # IMPORTANT: "conda env create" must be run from an Administrator prompt
+    # (elevated Anaconda Prompt) so that pip can build the package inside
+    # C:\Program Files.  
+    # Edit the path below if IDPS is installed elsewhere.
+    #   macOS --> `"<install_dir>/Inscopix Data Processing.app/Contents/API/Python"`
+    #   Linux --> `"<install_dir>/Inscopix Data Processing.linux/Contents/API/Python"`
+    - "C:/Program Files/Inscopix/Data Processing"
